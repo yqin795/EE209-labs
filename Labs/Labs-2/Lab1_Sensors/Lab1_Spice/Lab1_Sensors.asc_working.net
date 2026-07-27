@@ -16,8 +16,8 @@ Vsupply Vac 0 SINE(0 21.78 500)
 Rload N005 Vis 94.23
 Lload Vac N005 4mH
 Rs Vis 0 0.565
-Ra Vac Vvs 100k
-Rb Vvs 0 0.1k
+Ra Vac Vvs 20.786k
+Rb Vvs 0 1k
 R1 N008 0 0.2
 R2 N010 0 790
 V1 N006 0 SINE(0 19.8 500)
