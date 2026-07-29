@@ -1,6 +1,6 @@
 LTspice 26.0.2 for MacOS
-Circuit: /Users/aijunqin/Downloads/Labs-2/Lab1_Sensors/Lab1_Spice/Lab1_Sensors.net
-Start Time: Sat Jul 25 21:46:19 2026
+Circuit: /Users/aijunqin/Documents/GitHub/EE209-labs/Labs/Labs-2/Lab1_Sensors/Lab1_Spice/Lab1_Sensors.net
+Start Time: Wed Jul 29 16:37:22 2026
 solver = Normal
 Maximum thread count: 8
 tnom = 27
@@ -9,8 +9,8 @@ method = trap
 WARNING: Node n009 is floating.
 
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 0.216 seconds.
+Total elapsed time: 0.150 seconds.
 
 Files loaded:
-/Users/aijunqin/Downloads/Labs-2/Lab1_Sensors/Lab1_Spice/Lab1_Sensors.net
+/Users/aijunqin/Documents/GitHub/EE209-labs/Labs/Labs-2/Lab1_Sensors/Lab1_Spice/Lab1_Sensors.net
 
