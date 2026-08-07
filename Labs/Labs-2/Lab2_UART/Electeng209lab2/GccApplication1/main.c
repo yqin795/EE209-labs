@@ -8,6 +8,9 @@
 #include <avr/io.h>
 #include <string.h> 
 #include <util/delay.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
 
 void usart_init(uint32_t baud_rate)//if set uint_16 here everything in the bracket is set to uint 16
 {
@@ -29,18 +32,30 @@ int main(void)
 {
 	
     usart_init((uint32_t)9600);
+	 int primes[300];      // Plenty of room
+	 int numPrimes = 0;
+
+	 for (int a = 2; a <= 300; a++) {
+		 bool isPrime = true;
+
+		 for (int b = 2; b < a; b++) {
+			 if (a % b == 0) {
+				 isPrime = false;
+				 break;      // No need to keep checking
+			 }
+		 }
+
+		 if (isPrime) {
+			 primes[numPrimes] = a;
+			 numPrimes++;
+		 }
+	 }
     while (1) 
     {
-		uint16_t number = 345;
-		uint16_t digit3 = number % 10;
-		number /= 10;
-		uint16_t digit2 = number % 10;
-		number /= 10;
-		uint16_t digit1 = number % 10;
-
-		usart_transmit((uint8_t)(digit1 + 48));
-		usart_transmit((uint8_t)(digit2 + 48));
-		usart_transmit((uint8_t)(digit3 + 48));
+		
+		for(int num = 0; num < 62; num++){
+			
+		}
 		_delay_ms(500);
     }
 }
