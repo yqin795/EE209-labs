@@ -9,9 +9,10 @@
 #include <string.h> 
 #include <util/delay.h>
 
-void usart_init(uint16_t baud_rate){
+void usart_init(uint32_t baud_rate){
 	UCSR0B |= (1<<TXEN0);
-	UBRR0 = 2000000 / (16 * baud_rate) - 1;
+	UCSR0C = 0b00000110; 
+	UBRR0 = F_CPU / (16 * baud_rate) - 1;
 }
 
 void usart_transmit(uint8_t data) {
@@ -22,10 +23,11 @@ void usart_transmit(uint8_t data) {
 }
 int main(void)
 {
-    usart_init(12);
+	
+    usart_init((uint32_t)9600);
     while (1) 
     {
-		usart_transmit(51);
+		usart_transmit((uint8_t)51);
 		_delay_ms(500);
     }
 }
