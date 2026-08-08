@@ -50,13 +50,46 @@ int main(void)
 			 numPrimes++;
 		 }
 	 }
+	 
+	 uint8_t digit1;
+	 uint8_t digit2;
+	 uint8_t digit3;
     while (1) 
     {
 		
 		for(int num = 0; num < 62; num++){
+			uint16_t prime = primes[num];
+			if(prime < 10){
+				digit1 = prime;
+				usart_transmit(digit1 + 48);
+				usart_transmit(44);
+				usart_transmit(32);
+				_delay_ms(500);
+			} else if(prime < 100){
+				digit1 = prime % 10;
+				prime = prime/10;
+				digit2 = prime;
+				usart_transmit(digit2+48);
+				usart_transmit(digit1 + 48);
+				usart_transmit(44);
+				usart_transmit(32);
+				_delay_ms(500);
+			} else{
+				digit1 = prime % 10;
+				prime = prime/10;
+				digit2 = prime % 10;
+				prime = prime/10;
+				digit3 = prime;
+				usart_transmit(digit3+48);
+				usart_transmit(digit2+48);
+				usart_transmit(digit1 + 48);
+				usart_transmit(44);
+				usart_transmit(32);
+				_delay_ms(500);
+			}
 			
 		}
-		_delay_ms(500);
+		
     }
 }
 
