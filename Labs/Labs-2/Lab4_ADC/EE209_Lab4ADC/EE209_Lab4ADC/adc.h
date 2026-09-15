@@ -15,6 +15,8 @@
 void adc_init();
 uint16_t adc_read(uint8_t chan);
 uint32_t adc_convert_mv(value);
+void usart_init(uint32_t baud_rate);
+void usart_transmit(uint8_t data);
 
 
 
