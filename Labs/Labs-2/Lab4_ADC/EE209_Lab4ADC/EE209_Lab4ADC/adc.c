@@ -5,23 +5,27 @@
  *  Author: ADMIN
  */ 
 #include "adc.h"
+#include <avr/io.h>
+
 void adc_init(){
-	ADMUX |= (1<<REFS1);
-	ADCSRA |= (1<<ADEN);
+	ADMUX |= (1<<REFS0) | (1<<MUX1);
+	ADCSRA |= (1<<ADEN)|(1<<ADPS2);
+	ADCSRB = 0b00000000;
 	
 	
 }
 uint16_t adc_read(uint8_t chan){
-	ADMUX = (1<<chan);
-	ADMUX |= (1<<ADSC);
-	while(~(ADCSRA & (1<<ADIF))){
+	ADMUX &= 0xF0;
+	ADMUX = (ADMUX & 0xF0) | (chan & 0x0F); 
+	ADCSRA |= (1<<ADSC);
+	while(!(ADCSRA & (1<<ADIF))){
 		;
 	}
 	return ADC;
 	
 }
 uint32_t adc_convert_mv(value){
-	uint16_t step_size = (5.0f)/(2^10) * 1000;
+	uint16_t step_size = (5000.0f)/(1024);
 
 	uint32_t voltage_mV = value * step_size;
 	return voltage_mV;
