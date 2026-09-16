@@ -24,10 +24,10 @@ uint16_t adc_read(uint8_t chan){
 	return ADC;
 	
 }
-uint32_t adc_convert_mv(value){
-	uint16_t step_size = (5000.0f)/(1024);
+uint32_t adc_convert_mv(uint16_t value){
+	uint16_t step_size = (5000)/(1024);
 
-	uint32_t voltage_mV = value * step_size;
+	uint32_t voltage_mV = (uint32_t)((value )* step_size);
 	return voltage_mV;
 	
 }

@@ -24,8 +24,7 @@ void usart_transmit_voltage(uint32_t voltage_mV){
 	usart_transmit(digit3 + 48);
 	usart_transmit(digit2 + 48);
 	usart_transmit(digit1 + 48);
-	usart_transmit('m');
-	usart_transmit('V');
+
 	usart_transmit(44);
 	usart_transmit(32);
 }
@@ -42,10 +41,11 @@ int main(void)
 	uint8_t digit3;
 	uint8_t digit4;
 	
-	usart_transmit('\n');
+	
 	
    
 		usart_transmit_array("ADC0 ADC1 \n");
+		usart_transmit(13);
 		for (int i = 0; i < 40; i++){
 			adc_value = adc_read(0);
 			voltage_mV = adc_convert_mv(adc_value);
@@ -55,7 +55,7 @@ int main(void)
 			voltage_mV = adc_convert_mv(adc_value);
 			usart_transmit_voltage(voltage_mV);
 			
-			usart_transmit("\n");
+			usart_transmit(13);
 			_delay_ms(0.1);
 		
 	
