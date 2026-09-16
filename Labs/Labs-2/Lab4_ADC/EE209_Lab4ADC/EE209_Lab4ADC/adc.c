@@ -45,3 +45,10 @@ void usart_transmit(uint8_t data) {
 	}
 	UDR0 = data;
 }
+
+void usart_transmit_array(char* msg){
+	for (uint8_t i = 0; i < strlen(msg); i++){
+		usart_transmit(msg[i]); 
+	}
+	
+}
