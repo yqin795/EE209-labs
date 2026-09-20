@@ -13,20 +13,15 @@
 
 int main(void){
 	//TODO: set direction of LED port to OUTPUT
-
+	EICRA |= (1<<ISC00);
 	DDRB = 0b11111111;
 	DDRC = 0b00000000;
 	DDRD = 0b00000000;
+	uart_init(9600);
 	
-	timer0_init();
 	sei();
 	while(1){
 		cli();
-		if(counter == 10){
-			led_toggle();
-			counter = 0;
-		}
-		sei();
 		
 	}
 }

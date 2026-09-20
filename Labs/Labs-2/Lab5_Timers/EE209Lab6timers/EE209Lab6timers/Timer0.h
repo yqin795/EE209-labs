@@ -11,6 +11,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 extern volatile uint16_t counter;
+extern volatile uint16_t finish_count;
+extern volatile uint16_t Vfrequency;
+extern volatile uint32_t Vperiod;
+extern volatile uint16_t resolution_microseconds;
 void timer0_init();
 uint8_t timer0_check_clear_compare();
 
