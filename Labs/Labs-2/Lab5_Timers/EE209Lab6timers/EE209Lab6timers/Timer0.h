@@ -10,7 +10,7 @@
 #define TIMER0_H_
 #include <stdbool.h>
 #include <stdint.h>
-
+extern volatile uint16_t counter;
 void timer0_init();
 uint8_t timer0_check_clear_compare();
 

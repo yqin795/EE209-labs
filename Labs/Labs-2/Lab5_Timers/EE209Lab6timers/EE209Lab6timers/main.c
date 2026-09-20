@@ -10,15 +10,23 @@
 #include <stdint.h>
 #include <avr/io.h>
 #include <avr/interrupt.h>
+
 int main(void){
 	//TODO: set direction of LED port to OUTPUT
+
 	DDRB = 0b11111111;
 	DDRC = 0b00000000;
 	DDRD = 0b00000000;
+	
 	timer0_init();
+	sei();
 	while(1){
-		if(timer0_check_clear_compare()) {
+		cli();
+		if(counter == 10){
 			led_toggle();
+			counter = 0;
 		}
+		sei();
+		
 	}
 }
