@@ -14,6 +14,7 @@ volatile uint16_t finish_count = 0;
 volatile uint16_t Vfrequency;
 volatile uint32_t Vperiod;
 volatile uint16_t resolution_microseconds = 128/2;
+volatile uint8_t measurement_ready = 0;
 ISR(TIMER0_COMPA_vect){
 	
 	counter++;
@@ -25,9 +26,8 @@ ISR(INT0_vect){
 	} else{
 		finish_count = TCNT0;
 		TCCR0B = 0;
-		Vperiod = resolution_microseconds * finish_count * 1000000;
-		Vfrequency = 1/Vperiod;
-		uart_transmit_array(Vfrequency);
+		Vperiod = resolution_microseconds * finish_count;
+		measurement_ready = 1;
 		
 	}
 }
@@ -45,11 +45,10 @@ void uart_transmit_array(char* msg){
 	}
 }
 void timer0_init(){
-	
-	TIMSK0 |= (1<<OCIE0A); // Enables interrupts on output compare match A
-	TCCR0B |= (1<<CS02); // sets prescaler to 128
-	 // The rising edge of INT0 generates an interrupt request
-	
+	TCCR0A = 0;              // normal mode, counts to 255
+	TIMSK0 = 0;              // no compare interrupt
+	TCNT0  = 0;
+	TCCR0B = (1 << CS02);   
 	
 }
 
