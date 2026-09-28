@@ -18,11 +18,12 @@ void display_init(){
 	
 }
 void interrupt_setup(){
-	sei();
+
 	PCICR |= (1<<PCIE0);
 	PCMSK0 |=  (1<<PCINT7);
-	TIMSK0 |= (1<<OCIE0A);
-	
+	TIMSK0 |= (1<<OCIE0A); 
+	OCR0A = 77;
+	sei();
 }
 void timer_set_up(){
 	TCCR0A |= (1<<WGM01); //set CTC mode
@@ -43,11 +44,11 @@ ISR(TIMER0_COMPA_vect){
 	if(digit_to_disable == 1){
 		PORTB |= (1<<PB0);
 		PORTB &= ~(1<<PB1);
-		show_pattern(current_num % 10);
+		show_pattern(seg_pattern[current_num % 10]);
 	} else {
 		PORTB |= (1<<PB1);
 		PORTB &= ~(1<<PB0);
-		show_pattern(current_num /10);
+		show_pattern(seg_pattern[current_num /10]);
 	}
 	
 }
@@ -68,6 +69,7 @@ int main(void)
     /* Replace with your application code */
 	interrupt_setup();
 	display_init();
+	timer_set_up();
 
 	
     while (1) 
@@ -78,7 +80,7 @@ int main(void)
 		if(current_num == 100){
 			current_num = 0;
 		}
-		show_pattern(seg_pattern[current_num]);
+
     } 
 	
 }
