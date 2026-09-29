@@ -8,43 +8,23 @@
 #include <avr/io.h>
 #include <util/delay.h>
 #include <avr/interrupt.h>
-void init_display(){
-	DDRC |= (1<<DDC5)|(1<<DDC4) | (1<<DDC3);
-	DDRD |= (1<<DDD7) | (1<<DDD6) | (1<<DDD5) | (1<<DDD4);
-}
-void send_next_character_to_display(uint8_t number){
-	for (int i = 7; i >= 0; i--){
-		if (number & (1<<i)){
-			PORTC |= (1<<PC4);
-			
-			PINC |= (1<<PINC3);
-			PINC |= (1<<PINC3);
-			
-		} else {
-			PORTC &= ~(1<<PC4);
-			PINC |= (1<<PINC3);
-			PINC |= (1<<PINC3);
-		}
-	}
-	PORTC |= (1<<PC5);
-	PORTC &= ~(1<<PC5);
-	
-}
+#include "display.h"
+
 int main(void)
 {
-	init_display();
-	uint8_t pattern_num = 0b00000111;
-	PORTD &= ~(1<<PD7);
-	PORTD |= (1<<PD6);
-	PORTD |= (1<<PD5);
-	PORTD |= (1<<PD4);
-	PORTC &= ~(1<<PC3);
-	PORTC &= ~(1<<PC5);
-	send_next_character_to_display(pattern_num);
-    /* Replace with your application code */
-    while (1) 
-    {
-		
-    }
-}
+	uint16_t current_num = 0;
 
+	init_display();
+	timer_set_up();
+	interrupt_setup();
+
+	while (1)
+	{
+		seperate_and_load_characters(current_num);
+		_delay_ms(100);
+		current_num++;
+		if (current_num > 9999) {
+			current_num = 0;
+		}
+	}
+}
