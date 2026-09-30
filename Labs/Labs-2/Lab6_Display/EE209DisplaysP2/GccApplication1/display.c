@@ -88,7 +88,7 @@ void interrupt_setup(){
 	PCICR |= (1<<PCIE0);
 	PCMSK0 |=  (1<<PCINT7);
 	TIMSK0 |= (1<<OCIE0A);
-	OCR0A = 77;
+	OCR0A = 20;
 	sei();
 }
 void timer_set_up(){

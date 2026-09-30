@@ -21,7 +21,7 @@ int main(void)
 	while (1)
 	{
 		seperate_and_load_characters(current_num);
-		_delay_ms(100);
+		_delay_ms(400);
 		current_num++;
 		if (current_num > 9999) {
 			current_num = 0;

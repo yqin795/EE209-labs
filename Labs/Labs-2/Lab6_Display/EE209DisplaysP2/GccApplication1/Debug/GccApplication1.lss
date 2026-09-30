@@ -3,31 +3,31 @@ GccApplication1.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .data         0000000a  00800100  00000364  000003f8  2**0
+  0 .data         0000000a  00800100  0000036a  000003fe  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  1 .text         00000364  00000000  00000000  00000094  2**1
+  1 .text         0000036a  00000000  00000000  00000094  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .bss          00000005  0080010a  0080010a  00000402  2**0
+  2 .bss          00000005  0080010a  0080010a  00000408  2**0
                   ALLOC
-  3 .comment      00000030  00000000  00000000  00000402  2**0
+  3 .comment      00000030  00000000  00000000  00000408  2**0
                   CONTENTS, READONLY
-  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  00000434  2**2
+  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  00000438  2**2
                   CONTENTS, READONLY
-  5 .debug_aranges 00000068  00000000  00000000  00000474  2**0
+  5 .debug_aranges 00000068  00000000  00000000  00000478  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_info   00000966  00000000  00000000  000004dc  2**0
+  6 .debug_info   00000966  00000000  00000000  000004e0  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_abbrev 000007a7  00000000  00000000  00000e42  2**0
+  7 .debug_abbrev 000007a7  00000000  00000000  00000e46  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_line   00000469  00000000  00000000  000015e9  2**0
+  8 .debug_line   00000469  00000000  00000000  000015ed  2**0
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_frame  00000100  00000000  00000000  00001a54  2**2
+  9 .debug_frame  00000100  00000000  00000000  00001a58  2**2
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_str    000004d1  00000000  00000000  00001b54  2**0
+ 10 .debug_str    000004d1  00000000  00000000  00001b58  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_loc    000003a3  00000000  00000000  00002025  2**0
+ 11 .debug_loc    000003a3  00000000  00000000  00002029  2**0
                   CONTENTS, READONLY, DEBUGGING
- 12 .debug_ranges 00000048  00000000  00000000  000023c8  2**0
+ 12 .debug_ranges 00000048  00000000  00000000  000023cc  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -72,7 +72,7 @@ Disassembly of section .text:
   74:	11 e0       	ldi	r17, 0x01	; 1
   76:	a0 e0       	ldi	r26, 0x00	; 0
   78:	b1 e0       	ldi	r27, 0x01	; 1
-  7a:	e4 e6       	ldi	r30, 0x64	; 100
+  7a:	ea e6       	ldi	r30, 0x6A	; 106
   7c:	f3 e0       	ldi	r31, 0x03	; 3
   7e:	02 c0       	rjmp	.+4      	; 0x84 <__do_copy_data+0x10>
   80:	05 90       	lpm	r0, Z+
@@ -95,7 +95,7 @@ Disassembly of section .text:
   96:	b2 07       	cpc	r27, r18
   98:	e1 f7       	brne	.-8      	; 0x92 <.do_clear_bss_loop>
   9a:	0e 94 87 01 	call	0x30e	; 0x30e <main>
-  9e:	0c 94 b0 01 	jmp	0x360	; 0x360 <_exit>
+  9e:	0c 94 b3 01 	jmp	0x366	; 0x366 <_exit>
 
 000000a2 <__bad_interrupt>:
   a2:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
@@ -132,7 +132,7 @@ void seperate_and_load_characters(uint16_t number){
   c2:	9c 01       	movw	r18, r24
   c4:	ad ec       	ldi	r26, 0xCD	; 205
   c6:	bc ec       	ldi	r27, 0xCC	; 204
-  c8:	0e 94 a1 01 	call	0x342	; 0x342 <__umulhisi3>
+  c8:	0e 94 a4 01 	call	0x348	; 0x348 <__umulhisi3>
   cc:	ac 01       	movw	r20, r24
   ce:	56 95       	lsr	r21
   d0:	47 95       	ror	r20
@@ -156,7 +156,7 @@ void seperate_and_load_characters(uint16_t number){
   f4:	95 0b       	sbc	r25, r21
   f6:	ac 01       	movw	r20, r24
 	number = number /10;
-  f8:	0e 94 a1 01 	call	0x342	; 0x342 <__umulhisi3>
+  f8:	0e 94 a4 01 	call	0x348	; 0x348 <__umulhisi3>
   fc:	ec 01       	movw	r28, r24
   fe:	d6 95       	lsr	r29
  100:	c7 95       	ror	r28
@@ -166,7 +166,7 @@ void seperate_and_load_characters(uint16_t number){
  108:	c7 95       	ror	r28
 	uint8_t digit2 = number % 10;
  10a:	9e 01       	movw	r18, r28
- 10c:	0e 94 a1 01 	call	0x342	; 0x342 <__umulhisi3>
+ 10c:	0e 94 a4 01 	call	0x348	; 0x348 <__umulhisi3>
  110:	fc 01       	movw	r30, r24
  112:	f6 95       	lsr	r31
  114:	e7 95       	ror	r30
@@ -197,7 +197,7 @@ void seperate_and_load_characters(uint16_t number){
  144:	27 95       	ror	r18
  146:	ab e7       	ldi	r26, 0x7B	; 123
  148:	b4 e1       	ldi	r27, 0x14	; 20
- 14a:	0e 94 a1 01 	call	0x342	; 0x342 <__umulhisi3>
+ 14a:	0e 94 a4 01 	call	0x348	; 0x348 <__umulhisi3>
  14e:	7c 01       	movw	r14, r24
  150:	f6 94       	lsr	r15
  152:	e7 94       	ror	r14
@@ -205,7 +205,7 @@ void seperate_and_load_characters(uint16_t number){
  154:	97 01       	movw	r18, r14
  156:	ad ec       	ldi	r26, 0xCD	; 205
  158:	bc ec       	ldi	r27, 0xCC	; 204
- 15a:	0e 94 a1 01 	call	0x342	; 0x342 <__umulhisi3>
+ 15a:	0e 94 a4 01 	call	0x348	; 0x348 <__umulhisi3>
  15e:	ec 01       	movw	r28, r24
  160:	d6 95       	lsr	r29
  162:	c7 95       	ror	r28
@@ -238,7 +238,7 @@ void seperate_and_load_characters(uint16_t number){
  196:	27 95       	ror	r18
  198:	a5 ec       	ldi	r26, 0xC5	; 197
  19a:	b0 e2       	ldi	r27, 0x20	; 32
- 19c:	0e 94 a1 01 	call	0x342	; 0x342 <__umulhisi3>
+ 19c:	0e 94 a4 01 	call	0x348	; 0x348 <__umulhisi3>
  1a0:	92 95       	swap	r25
  1a2:	82 95       	swap	r24
  1a4:	8f 70       	andi	r24, 0x0F	; 15
@@ -426,8 +426,8 @@ void interrupt_setup(){
  2aa:	80 81       	ld	r24, Z
  2ac:	82 60       	ori	r24, 0x02	; 2
  2ae:	80 83       	st	Z, r24
-	OCR0A = 77;
- 2b0:	8d e4       	ldi	r24, 0x4D	; 77
+	OCR0A = 20;
+ 2b0:	84 e1       	ldi	r24, 0x14	; 20
  2b2:	87 bd       	out	0x27, r24	; 39
 	sei();
  2b4:	78 94       	sei
@@ -514,7 +514,7 @@ int main(void)
  31e:	02 c0       	rjmp	.+4      	; 0x324 <main+0x16>
 	{
 		seperate_and_load_characters(current_num);
-		_delay_ms(100);
+		_delay_ms(400);
 		current_num++;
 		if (current_num > 9999) {
 			current_num = 0;
@@ -534,41 +534,44 @@ int main(void)
 	#endif
 
 	__builtin_avr_delay_cycles(__ticks_dc);
- 32a:	8f e4       	ldi	r24, 0x4F	; 79
- 32c:	93 ec       	ldi	r25, 0xC3	; 195
- 32e:	01 97       	sbiw	r24, 0x01	; 1
- 330:	f1 f7       	brne	.-4      	; 0x32e <main+0x20>
- 332:	00 c0       	rjmp	.+0      	; 0x334 <main+0x26>
- 334:	00 00       	nop
-		_delay_ms(100);
+ 32a:	2f ef       	ldi	r18, 0xFF	; 255
+ 32c:	80 e7       	ldi	r24, 0x70	; 112
+ 32e:	92 e0       	ldi	r25, 0x02	; 2
+ 330:	21 50       	subi	r18, 0x01	; 1
+ 332:	80 40       	sbci	r24, 0x00	; 0
+ 334:	90 40       	sbci	r25, 0x00	; 0
+ 336:	e1 f7       	brne	.-8      	; 0x330 <main+0x22>
+ 338:	00 c0       	rjmp	.+0      	; 0x33a <main+0x2c>
+ 33a:	00 00       	nop
+		_delay_ms(400);
 		current_num++;
- 336:	21 96       	adiw	r28, 0x01	; 1
+ 33c:	21 96       	adiw	r28, 0x01	; 1
 		if (current_num > 9999) {
- 338:	c0 31       	cpi	r28, 0x10	; 16
- 33a:	97 e2       	ldi	r25, 0x27	; 39
- 33c:	d9 07       	cpc	r29, r25
- 33e:	80 f7       	brcc	.-32     	; 0x320 <main+0x12>
- 340:	f1 cf       	rjmp	.-30     	; 0x324 <main+0x16>
+ 33e:	c0 31       	cpi	r28, 0x10	; 16
+ 340:	27 e2       	ldi	r18, 0x27	; 39
+ 342:	d2 07       	cpc	r29, r18
+ 344:	68 f7       	brcc	.-38     	; 0x320 <main+0x12>
+ 346:	ee cf       	rjmp	.-36     	; 0x324 <main+0x16>
 
-00000342 <__umulhisi3>:
- 342:	a2 9f       	mul	r26, r18
- 344:	b0 01       	movw	r22, r0
- 346:	b3 9f       	mul	r27, r19
- 348:	c0 01       	movw	r24, r0
- 34a:	a3 9f       	mul	r26, r19
- 34c:	70 0d       	add	r23, r0
- 34e:	81 1d       	adc	r24, r1
- 350:	11 24       	eor	r1, r1
- 352:	91 1d       	adc	r25, r1
- 354:	b2 9f       	mul	r27, r18
- 356:	70 0d       	add	r23, r0
- 358:	81 1d       	adc	r24, r1
- 35a:	11 24       	eor	r1, r1
- 35c:	91 1d       	adc	r25, r1
- 35e:	08 95       	ret
+00000348 <__umulhisi3>:
+ 348:	a2 9f       	mul	r26, r18
+ 34a:	b0 01       	movw	r22, r0
+ 34c:	b3 9f       	mul	r27, r19
+ 34e:	c0 01       	movw	r24, r0
+ 350:	a3 9f       	mul	r26, r19
+ 352:	70 0d       	add	r23, r0
+ 354:	81 1d       	adc	r24, r1
+ 356:	11 24       	eor	r1, r1
+ 358:	91 1d       	adc	r25, r1
+ 35a:	b2 9f       	mul	r27, r18
+ 35c:	70 0d       	add	r23, r0
+ 35e:	81 1d       	adc	r24, r1
+ 360:	11 24       	eor	r1, r1
+ 362:	91 1d       	adc	r25, r1
+ 364:	08 95       	ret
 
-00000360 <_exit>:
- 360:	f8 94       	cli
+00000366 <_exit>:
+ 366:	f8 94       	cli
 
-00000362 <__stop_program>:
- 362:	ff cf       	rjmp	.-2      	; 0x362 <__stop_program>
+00000368 <__stop_program>:
+ 368:	ff cf       	rjmp	.-2      	; 0x368 <__stop_program>
