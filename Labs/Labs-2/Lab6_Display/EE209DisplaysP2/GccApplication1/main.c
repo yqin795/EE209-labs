@@ -4,7 +4,7 @@
  * Created: 28/09/2026 8:40:30 pm
  * Author : yqin795
  */ 
-#define F_CPU 20000000UL 
+#define F_CPU 2000000UL 
 #include <avr/io.h>
 #include <util/delay.h>
 #include <avr/interrupt.h>
